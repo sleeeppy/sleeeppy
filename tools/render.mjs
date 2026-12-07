@@ -2,7 +2,7 @@
 // profile stays in step with sleeeppy.vercel.app. Output: assets/*.png at 2x.
 //   cd tools && npm i playwright && npx playwright install chromium && node render.mjs
 // Every image carries 8 px of transparent padding, so images placed side by side
-// at 100 / 25 % widths line up with 16 px gaps.
+// at 100 / 50 / 33.33 / 25 % widths line up with 16 px gaps.
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
@@ -30,9 +30,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const b = await chromium.launch();
 const page = await b.newPage({ deviceScaleFactor: 2, viewport: { width: 1400, height: 900 } });
 await page.goto(SITE + "/", { waitUntil: "domcontentloaded" });
-const { P, GAMES } = await page.evaluate(async () => {
+const { P, GAMES, OTHERS } = await page.evaluate(async () => {
   const m = await import("/js/data.js");
-  return { P: m.P, GAMES: m.GAMES };
+  return { P: m.P, GAMES: m.GAMES, OTHERS: m.OTHERS };
 });
 
 const shot = async (name, body) => {
@@ -66,6 +66,50 @@ const shot = async (name, body) => {
       </div>
     </div>`);
 }
+
+/* one card per game, linked to its project page */
+for (const k of GAMES) {
+  const p = P[k];
+  const award = p.award ? p.award.replace(/\s*\(.*\)$/, "") : "";
+  const meta = [p.meta[0], p.meta[1], p.meta[2]].filter(Boolean).join(" · ");
+  const sub = p.event?.[0] || p.roles;
+  await shot(`game-${k}`, `
+    <div class="card" style="width:484px">
+      <img src="${p.img}" style="display:block;width:484px;height:250px;object-fit:cover">
+      <div style="padding:16px 18px 18px">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span style="font-size:20px;font-weight:700;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.title)}</span>
+          ${award ? `<span class="pill green">${esc(award)}</span>` : ""}
+        </div>
+        <div class="dim" style="margin-top:7px;font-size:13.5px;letter-spacing:-0.01em">${esc(meta)}</div>
+        <div class="dim" style="margin-top:3px;font-size:13.5px;letter-spacing:-0.01em;opacity:.75">${esc(sub)}</div>
+      </div>
+    </div>`);
+}
+
+/* side projects: small cards with a thumb, plus one that opens /others */
+const SHORT = {
+  screenmate: "바탕화면 MMD 캐릭터 앱",
+  mochi: "맥북 노치 다이나믹 아일랜드",
+  ocs: "일러스트 → Spine 스켈레톤",
+  psd2live: "PSD → Live2D 오픈소스 기여",
+  figure: "피규어 시세 분석 앱",
+};
+const small = (thumb, title, line1, line2) => `
+  <div class="card" style="width:317px;height:92px;display:flex;align-items:center;gap:14px;padding:0 48px 0 14px">
+    ${thumb}
+    <div style="min-width:0">
+      <div style="font-size:16px;font-weight:700;letter-spacing:-0.02em">${esc(title)}</div>
+      <div class="dim" style="margin-top:5px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(line1)}</div>
+      <div class="dim mono" style="margin-top:3px;font-size:11px;opacity:.8">${esc(line2)}</div>
+    </div>
+    ${arrow()}
+  </div>`;
+for (const k of OTHERS) {
+  const p = P[k];
+  await shot(`other-${k}`, small(`<img src="${p.img}" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none">`, p.title, SHORT[k], p.meta.slice(1).join(" · ")));
+}
+await shot("other-all", small(`<img src="/assets/img/others.webp" style="width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none">`, "전체 보기", "포트폴리오의 others", "sleeeppy.vercel.app/others"));
 
 /* contact */
 await shot("contact-portfolio", `
