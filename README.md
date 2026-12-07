@@ -2,11 +2,7 @@
   <img src="./assets/banner.svg" width="100%" alt="Sleeeppy — Game Developer" />
 </a>
 
-### 게임을 끝까지 만드는 개발자.
-
-쉐이더와 컷씬처럼 게임의 디테일을 잡는 작업을 좋아해요. </br>
-해커톤/게임잼 중독이라 해커톤에 나오시면 만날 수도 있어요.
-
+<br/>
 <br/>
 
 <a href="https://sleeeppy.vercel.app"><img src="./assets/contact-portfolio.svg" width="100%" alt="Portfolio — sleeeppy.vercel.app" /></a>
