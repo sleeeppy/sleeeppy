@@ -1,10 +1,12 @@
+<p>
 <a href="https://sleeeppy.vercel.app">
-  <img src="./assets/banner.svg" width="100%" alt="Sleeeppy — Game Developer" />
+  <picture>
+    <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="./assets/hero-light-mobile.svg" />
+    <source media="(max-width: 480px)" srcset="./assets/hero-dark-mobile.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img src="./assets/hero-dark.svg" width="100%" alt="Sleeeppy — game developer &amp; TA, based in korea" />
+  </picture>
 </a>
+</p>
 
-<br/>
-<br/>
-
-<a href="https://sleeeppy.vercel.app"><img src="./assets/contact-portfolio.svg" width="100%" alt="Portfolio — sleeeppy.vercel.app" /></a>
-
-<p><a href="https://www.youtube.com/@sleeeep_"><img src="./assets/contact-youtube.svg" width="34.17%" alt="YouTube — @sleeeep_" /></a><a href="https://www.instagram.com/gksrxf_/"><img src="./assets/contact-instagram.svg" width="34.17%" alt="Instagram — @gksrxf_" /></a><a href="https://discord.com/users/668325383908622357"><img src="./assets/contact-discord.svg" width="31.64%" alt="Discord — @gxsrxf_" /></a></p>
+<p><a href="https://www.youtube.com/@sleeeep_"><picture><source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="./assets/youtube-light-mobile.svg" /><source media="(max-width: 480px)" srcset="./assets/youtube-dark-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/youtube-light.svg" /><img src="./assets/youtube-dark.svg" width="8.5%" alt="YouTube" /></picture></a><a href="https://www.instagram.com/gksrxf_/"><picture><source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="./assets/instagram-light-mobile.svg" /><source media="(max-width: 480px)" srcset="./assets/instagram-dark-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/instagram-light.svg" /><img src="./assets/instagram-dark.svg" width="8.5%" alt="Instagram" /></picture></a><a href="https://discord.com/users/668325383908622357"><picture><source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="./assets/discord-light-mobile.svg" /><source media="(max-width: 480px)" srcset="./assets/discord-dark-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/discord-light.svg" /><img src="./assets/discord-dark.svg" width="8.5%" alt="Discord" /></picture></a><a href="https://sleeeppy.vercel.app"><picture><source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="./assets/portfolio-light-mobile.svg" /><source media="(max-width: 480px)" srcset="./assets/portfolio-dark-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/portfolio-light.svg" /><img src="./assets/portfolio-dark.svg" width="74.5%" alt="Portfolio" /></picture></a></p>
